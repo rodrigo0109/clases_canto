@@ -39,6 +39,27 @@ export const contactInfoType = defineType({
       type: 'url',
       description: 'URL de Google Maps para embeber',
     }),
+    defineField({
+      name: 'spotifyArtwork',
+      title: 'Arte de Spotify',
+      type: 'image',
+      description: 'Portada del single/álbum para la tarjeta de Spotify en "Música y redes"',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'whatsappQr',
+      title: 'Código QR de WhatsApp',
+      type: 'image',
+      description: 'Código QR para la tarjeta de WhatsApp en "Música y redes"',
+      options: { hotspot: true },
+    }),
+    defineField({
+      name: 'instagramQr',
+      title: 'Código QR de Instagram',
+      type: 'image',
+      description: 'Código QR para la tarjeta de Instagram en "Música y redes"',
+      options: { hotspot: true },
+    }),
   ],
   preview: {
     prepare() {

@@ -71,18 +71,11 @@ const NewsModal = ({ newsItem, onClose }: NewsModalProps) => {
       onClick={handleBackdropClick}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
     >
-      <div
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg shadow-2xl"
-        style={{ backgroundColor: "#2C3E50" }}
-      >
+      <div className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border-2 border-eva-text/[0.22] bg-eva-surface shadow-2xl">
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full text-2xl font-bold shadow-lg transition-all hover:scale-110"
-          style={{
-            backgroundColor: "rgba(255, 255, 255, 0.9)",
-            color: "#2C3E50",
-          }}
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-eva-text text-2xl font-bold text-eva-bg shadow-lg transition-all hover:scale-110"
           aria-label="Cerrar"
         >
           ×
@@ -112,34 +105,22 @@ const NewsModal = ({ newsItem, onClose }: NewsModalProps) => {
         {/* Content */}
         <div className="p-6 md:p-10">
           {newsItem.category && (
-            <span
-              className="mb-3 inline-block rounded px-4 py-1.5 text-sm font-semibold"
-              style={{
-                backgroundColor: "rgba(236, 72, 153, 0.1)",
-                color: "#EC4899",
-              }}
-            >
+            <span className="mb-3 inline-block rounded px-4 py-1.5 text-sm font-semibold bg-eva-accent/10 text-eva-accent-700">
               {newsItem.category}
             </span>
           )}
 
-          <h2
-            className="mb-3 font-sequel text-2xl font-bold sm:text-3xl md:text-4xl"
-            style={{ color: "#FFFFFF" }}
-          >
+          <h2 className="mb-3 font-sequel text-2xl font-bold text-eva-text sm:text-3xl md:text-4xl">
             {newsItem.title}
           </h2>
 
-          <p className="mb-6 text-sm uppercase" style={{ color: "#64748B" }}>
+          <p className="mb-6 text-sm uppercase text-eva-neutral-500">
             {format(new Date(newsItem.publishDate), "dd 'de' MMMM, yyyy", {
               locale: es,
             })}
           </p>
 
-          <div
-            className="prose prose-lg max-w-none font-sequel tracking-wide"
-            style={{ color: "#94A3B8" }}
-          >
+          <div className="prose prose-lg max-w-none font-sequel tracking-wide text-eva-neutral-400">
             {newsItem.content ? (
               <PortableText value={newsItem.content} />
             ) : (
@@ -150,10 +131,7 @@ const NewsModal = ({ newsItem, onClose }: NewsModalProps) => {
           {/* Image Gallery Carousel */}
           {isClient && newsItem.gallery && newsItem.gallery.length > 0 && (
             <div className="mt-8">
-              <h3
-                className="mb-4 font-sequel text-xl font-bold"
-                style={{ color: "#FFFFFF" }}
-              >
+              <h3 className="mb-4 font-sequel text-xl font-bold text-eva-text">
                 Galería de Imágenes
               </h3>
               <Swiper
@@ -166,12 +144,12 @@ const NewsModal = ({ newsItem, onClose }: NewsModalProps) => {
                   delay: 4000,
                   disableOnInteraction: false,
                 }}
-                className="news-gallery-swiper rounded-lg"
+                className="news-gallery-swiper"
               >
                 {newsItem.gallery.map((image, index) => (
                   <SwiperSlide key={index}>
                     <div
-                      className="relative h-[300px] w-full cursor-pointer overflow-hidden rounded-lg md:h-[400px]"
+                      className="relative h-[300px] w-full cursor-pointer overflow-hidden md:h-[400px]"
                       onClick={() => handleOpenLightbox(index)}
                     >
                       <img

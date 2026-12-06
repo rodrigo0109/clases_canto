@@ -17,32 +17,33 @@ const Students = async () => {
 
   return (
     <section
-      id="about"
-      className="relative overflow-hidden py-16 md:py-20 lg:py-28"
+      id="alumnos"
+      className="border-b-2 border-eva-text/[0.22] bg-eva-bg"
     >
-      {backgrounds?.studentsBackground && (
-        <>
-          <div
-            className="absolute -inset-4 -z-10 bg-cover bg-center md:-inset-2"
-            style={{
-              backgroundImage: `url(${backgrounds.studentsBackground})`,
-              filter: "blur(3px)",
-            }}
-          />
-          <div
-            className="absolute inset-0 -z-10"
-            style={{
-              backgroundColor: "rgba(0, 0, 0, 0.5)",
-            }}
-          />
-        </>
-      )}
-      <div className="container flex flex-col">
-        <h2 className="mx-auto mb-4 mt-4 font-sequel text-2xl font-bold !leading-tight text-white sm:text-3xl md:text-[55px]">
-          Mis alumnos
-        </h2>
-        <div className="flex w-full justify-start pt-8">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-2">
+        <div className="flex min-h-[460px] flex-col justify-between gap-10 px-4 py-12 sm:px-8 sm:py-16">
+          <div>
+            <h6 className="mb-4 font-sequel text-sm font-semibold uppercase tracking-wide text-eva-accent-700">
+              03 — Testimonios
+            </h6>
+            <h2 className="m-0 font-sequel text-5xl font-black text-eva-accent-2 sm:text-6xl">
+              Mis alumnos
+            </h2>
+          </div>
           <StudentsSwiper testimonials={testimonials} />
+        </div>
+
+        <div className="relative min-h-[420px] border-t-2 border-eva-text/[0.22] lg:min-h-full lg:border-l-2 lg:border-t-0">
+          {backgrounds?.studentsBackground && (
+            <div
+              className="absolute inset-0 grayscale transition-[filter] duration-500 hover:grayscale-0"
+              style={{
+                backgroundImage: `url(${backgrounds.studentsBackground})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            />
+          )}
         </div>
       </div>
     </section>

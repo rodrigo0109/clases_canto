@@ -12,56 +12,38 @@ const NewsCard = ({ newsItem, onClick }: NewsCardProps) => {
   return (
     <div
       onClick={onClick}
-      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-lg shadow-md transition-all duration-300 hover:shadow-xl"
-      style={{
-        backgroundColor: "#2C3E50",
-      }}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden border-2 border-eva-text/[0.22] bg-eva-surface transition-all duration-300"
     >
       {newsItem.featuredImage && (
         <div className="h-48 w-full flex-shrink-0 overflow-hidden">
           <img
             src={newsItem.featuredImage}
             alt={newsItem.title}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+            className="h-full w-full object-cover grayscale transition-[filter,transform] duration-300 group-hover:scale-105 group-hover:grayscale-0"
           />
         </div>
       )}
       <div className="flex flex-1 flex-col p-6">
         <div className="mb-2 min-h-[24px]">
           {newsItem.category && (
-            <span
-              className="inline-block rounded px-3 py-1 text-xs font-semibold"
-              style={{
-                backgroundColor: "rgba(236, 72, 153, 0.1)",
-                color: "#EC4899",
-              }}
-            >
+            <span className="inline-block bg-eva-accent/10 px-3 py-1 text-xs font-semibold text-eva-accent-700">
               {newsItem.category}
             </span>
           )}
         </div>
-        <h3
-          className="mb-2 line-clamp-2 font-sequel text-xl font-bold"
-          style={{ color: "#FFFFFF" }}
-        >
+        <h3 className="mb-2 line-clamp-2 font-sequel text-xl font-bold text-eva-text">
           {newsItem.title}
         </h3>
-        <p
-          className="mb-4 line-clamp-3 flex-1 font-sequel text-sm"
-          style={{ color: "#94A3B8" }}
-        >
+        <p className="mb-4 line-clamp-3 flex-1 text-sm text-eva-neutral-400">
           {newsItem.excerpt}
         </p>
         <div className="mt-auto flex items-center justify-between">
-          <span className="text-xs uppercase" style={{ color: "#64748B" }}>
+          <span className="text-xs uppercase text-eva-neutral-500">
             {format(new Date(newsItem.publishDate), "dd MMMM, yyyy", {
               locale: es,
             })}
           </span>
-          <span
-            className="text-sm font-semibold transition-opacity group-hover:opacity-80"
-            style={{ color: "#EC4899" }}
-          >
+          <span className="text-sm font-semibold text-eva-accent transition-opacity group-hover:opacity-80">
             LEER MÁS →
           </span>
         </div>

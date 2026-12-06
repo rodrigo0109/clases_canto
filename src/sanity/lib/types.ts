@@ -90,6 +90,9 @@ export interface ContactInfo {
   email?: string
   address?: string
   mapEmbedUrl?: string
+  spotifyArtwork?: string
+  whatsappQr?: string
+  instagramQr?: string
 }
 
 // SEO Config Type
@@ -111,4 +114,25 @@ export interface SectionBackgrounds {
   studentsBackground?: string
   newsBackground?: string
   reviewBackground?: string
+}
+
+// Terms Section Type
+export interface TermItem {
+  title: string
+  paragraphs: string[]
+  fullWidth?: boolean
+}
+
+export interface TermsSection {
+  _id: string
+  heading: string
+  terms: TermItem[]
+}
+
+// Videos Section Type (the section heading, not the individual video docs —
+// see Video above for those)
+export interface VideosSectionSettings {
+  _id: string
+  eyebrow: string
+  heading: string
 }

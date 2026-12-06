@@ -23,7 +23,7 @@ export default function SEO() {
             image: "https://www.evangelinaperez.com/imagen.png",
             priceRange: "$$",
             sameAs: [
-              "https://www.instagram.com/edeevangelina/",
+              "https://www.instagram.com/evaestudiodecanto/",
               "https://wa.me/5491154568278",
             ],
           }),

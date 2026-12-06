@@ -1,45 +1,33 @@
 "use client";
 import Link from "next/link";
 import React from "react";
+import { buildWaLink } from "@/lib/whatsapp";
 
 interface CardProps {
   title: string;
   message: string;
+  whatsappNumber?: string | null;
+  withDivider?: boolean;
 }
 
-const Card = ({ title, message }: CardProps) => {
+const Card = ({ title, message, whatsappNumber, withDivider }: CardProps) => {
   return (
     <div
-      className="mt-8 flex h-[350px] w-full flex-col items-center justify-between rounded-lg px-6 py-8 text-center font-sequel shadow-lg transition-all duration-300 hover:shadow-xl lg:mr-8 xl:w-1/4"
-      style={{ backgroundColor: "#2C3E50" }}
+      className={`flex flex-col gap-5 px-4 py-10 sm:px-8 sm:py-14 ${
+        withDivider ? "border-t-2 border-eva-text/[0.22] sm:border-l-2 sm:border-t-0" : ""
+      }`}
     >
-      <div className="flex flex-1 items-center justify-center">
-        <h4
-          className="text-3xl font-bold tracking-wide"
-          style={{ color: "#FFFFFF" }}
-        >
-          {title}
-        </h4>
-      </div>
+      <h3 className="m-0 font-sequel text-3xl font-bold text-eva-text sm:text-4xl">
+        {title}
+      </h3>
       <Link
-        href={`https://wa.me/5491154568278?text=${message}`}
+        href={buildWaLink(message, whatsappNumber)}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative h-[45px] w-[80%] overflow-hidden rounded border-2 font-semibold tracking-wide transition-all duration-300 hover:scale-105"
-        style={{
-          borderColor: "#EC4899",
-          color: "#EC4899",
-        }}
+        className="group inline-flex w-full max-w-[360px] items-center justify-between bg-eva-accent px-4 py-4 text-sm font-semibold text-[#201e1d] transition-colors hover:bg-eva-accent-400"
       >
-        <span className="relative z-10 flex h-full items-center justify-center">
-          + INFO
-        </span>
-        <span
-          className="absolute left-0 top-0 z-0 h-full w-0 transition-all duration-500 group-hover:w-full"
-          style={{
-            backgroundColor: "rgba(236, 72, 153, 0.1)",
-          }}
-        ></span>
+        <span>{title}</span>
+        <span className="transition-transform group-hover:translate-x-1">→</span>
       </Link>
     </div>
   );

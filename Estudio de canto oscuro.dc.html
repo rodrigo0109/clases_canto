@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="./styles.css">
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)}
+a{color:var(--color-accent)}
+a:hover{color:var(--color-accent-400)}
+:root{--color-bg:#1c0b09;--color-surface:#2a0f0c;--color-text:#f7f3ef;--color-divider:color-mix(in srgb,#f7f3ef 22%,transparent);--color-accent-700:#f4dc5a;--color-neutral-800:#3a1a16;--color-neutral-900:#2a0f0c}
+</style>
+</helmet>
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;background:var(--color-bg);border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+    <a href="#inicio" style="display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--color-accent);opacity:{{ brandOp }};transform:{{ brandTf }};transition:opacity .35s ease, transform .35s ease;">
+      <img src="assets/logo-crop.png" alt="EVA Estudio de canto" style="height:46px;width:auto;display:block;">
+    </a>
+    <nav style="display:flex;gap:clamp(12px,2.4vw,28px);font-size:13px;font-weight:600;">
+      <a href="#clases" style="color:var(--color-text);text-decoration:none;">Clases</a>
+      <a href="#alumnos" style="color:var(--color-text);text-decoration:none;">Alumnos</a>
+      <a href="#sobre-mi" style="color:var(--color-text);text-decoration:none;">Sobre mí</a>
+      <a href="#musica" style="color:var(--color-text);text-decoration:none;">Música</a>
+    </nav>
+  </div>
+</header>
+
+<section id="inicio" data-screen-label="Inicio" style="padding-top:62px;border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));">
+    <div style="position:relative;overflow:hidden;padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:min(86vh,780px);min-width:0;background:linear-gradient(180deg,#681414 0%,#2a0f0c 55%,#140807 100%);">
+      <div style="position:absolute;right:-12%;bottom:0;width:78%;height:88%;opacity:.35;mix-blend-mode:screen;">
+        <image-slot id="mic-silueta" shape="rect" placeholder="Micrófono (silueta, tono oscuro)" style="position:absolute;inset:0;"></image-slot>
+      </div>
+      <div style="position:absolute;inset:0;background-image:var(--texture-grain);mix-blend-mode:soft-light;opacity:.45;pointer-events:none;"></div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:20px;max-width:440px;">
+        <p style="margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:600;text-wrap:pretty;">Clases de canto presenciales y virtuales con Evangelina Pérez.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <a class="btn btn-primary" href="#clases" style="justify-content:flex-start;min-width:200px;padding:12px 16px;">Ver clases →</a>
+          <a class="btn btn-secondary" href="#sobre-mi" style="justify-content:flex-start;padding:12px 16px;color:var(--color-accent-2);border-color:var(--color-accent-2);" style-hover="background:color-mix(in srgb,var(--color-accent-2) 12%,transparent);">Sobre mí</a>
+        </div>
+      </div>
+      <div style="position:relative;transform:{{ heroTf }};transform-origin:bottom left;opacity:{{ heroOp }};">
+        <h1 style="margin:0;">
+          <img src="assets/logo-crop.png" alt="EVA — Estudio de canto" style="display:block;width:min(100%,300px);height:auto;clip-path:{{ logoClip }};opacity:{{ letterOp }};transform:{{ letterTf }};transition:clip-path 1.6s cubic-bezier(.6,0,.2,1) .1s, opacity 1s ease, transform 1.6s cubic-bezier(.2,.8,.2,1);">
+        </h1>
+        <div style="height:2px;background:var(--color-accent-2);margin-top:28px;max-width:300px;transform:{{ ruleTf }};transform-origin:left;transition:transform 1s cubic-bezier(.2,.8,.2,1) 1.2s;"></div>
+      </div>
+    </div>
+    <div class="grayscale" style="position:relative;min-height:420px;border-left:2px solid var(--color-divider);">
+      <image-slot id="hero-photo" shape="rect" placeholder="Foto principal: estudio, piano, micrófono" style="position:absolute;inset:0;"></image-slot>
+    </div>
+  </div>
+</section>
+
+<section id="videos" data-screen-label="Videos" style="border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));">
+    <div style="padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:32px;">
+      <div>
+        <h6 style="color:var(--color-accent-700);margin-bottom:16px;">01 — En Instagram</h6>
+        <h2 style="color:var(--color-accent-2);font-size:clamp(36px,5vw,64px);margin:0;max-width:10ch;">Tu voz necesita sonar mejor</h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <button class="btn btn-secondary" aria-label="Video anterior" onClick="{{ prevReel }}" style="width:52px;height:52px;padding:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+        </button>
+        <button class="btn btn-primary" aria-label="Video siguiente" onClick="{{ nextReel }}" style="width:52px;height:52px;padding:0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </button>
+        <span style="font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;margin-left:8px;">{{ reelCounter }}</span>
+      </div>
+    </div>
+    <div style="border-left:2px solid var(--color-divider);padding:clamp(24px,4vw,48px) clamp(16px,4vw,40px);display:flex;align-items:center;">
+      <div style="position:relative;width:min(100%,360px);aspect-ratio:9/16;background:var(--color-neutral-900);overflow:hidden;">
+        <sc-if value="{{ reel.hasSrc }}" hint-placeholder-val="{{ false }}">
+          <video src="{{ reel.src }}" controls="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+        </sc-if>
+        <sc-if value="{{ reel.empty }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--color-neutral-800) 0 10px,var(--color-neutral-900) 10px 20px);display:flex;align-items:flex-end;padding:20px;">
+            <span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--color-neutral-200);">{{ reel.label }}</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="clases" data-screen-label="Clases" style="border-bottom:2px solid var(--color-divider);">
+  <div style="position:relative;height:clamp(240px,40vw,460px);background:#000;overflow:hidden;border-bottom:2px solid var(--color-divider);">
+    <sc-if value="{{ hasLoop }}" hint-placeholder-val="{{ false }}">
+      <video class="grayscale" src="{{ loopVideoUrl }}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+    </sc-if>
+    <sc-if value="{{ noLoop }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,var(--color-neutral-800) 0 10px,var(--color-neutral-900) 10px 20px);"></div>
+      <span style="position:absolute;right:16px;bottom:16px;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--color-neutral-200);">video en loop, sin sonido (guitarra)</span>
+    </sc-if>
+    <div style="position:absolute;left:0;top:0;padding:clamp(24px,5vw,56px) clamp(16px,4vw,40px);pointer-events:none;">
+      <h6 style="color:var(--color-text);margin-bottom:16px;">02 — Clases</h6>
+      <h2 style="font-size:clamp(40px,7vw,96px);margin:0;color:var(--color-text);">Clases de canto</h2>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));">
+    <div style="padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:20px;">
+      <h3 style="font-size:clamp(28px,3vw,40px);margin:0;">Presenciales</h3>
+      <p style="margin:0;font-size:17px;max-width:40ch;color:var(--color-neutral-400);">En el estudio, uno a uno.</p>
+      <a class="btn btn-primary" href="{{ waPres }}" target="_blank" rel="noopener" style="justify-content:space-between;width:100%;max-width:360px;padding:16px;font-size:15px;">Clases presenciales<span>→</span></a>
+    </div>
+    <div style="padding:clamp(28px,5vw,56px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:20px;border-left:2px solid var(--color-divider);">
+      <h3 style="font-size:clamp(28px,3vw,40px);margin:0;">Virtuales</h3>
+      <p style="margin:0;font-size:17px;max-width:40ch;color:var(--color-neutral-400);">Por videollamada, desde donde estés.</p>
+      <a class="btn btn-primary" href="{{ waVirt }}" target="_blank" rel="noopener" style="justify-content:space-between;width:100%;max-width:360px;padding:16px;font-size:15px;">Clases virtuales<span>→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="alumnos" data-screen-label="Mis alumnos" style="border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));">
+    <div style="padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:40px;justify-content:space-between;min-height:460px;">
+      <div>
+        <h6 style="color:var(--color-accent-700);margin-bottom:16px;">03 — Testimonios</h6>
+        <h2 style="color:var(--color-accent-2);font-size:clamp(36px,5vw,64px);margin:0;">Mis alumnos</h2>
+      </div>
+      <figure style="margin:0;display:flex;flex-direction:column;gap:20px;opacity:{{ tOp }};transition:opacity .4s ease;">
+        <blockquote style="margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:600;text-wrap:pretty;max-width:30ch;">“{{ testimonial.text }}”</blockquote>
+        <figcaption style="margin:0;font-size:14px;color:var(--color-text);display:flex;gap:12px;align-items:center;">
+          <span style="width:24px;height:2px;background:var(--color-accent);"></span>{{ testimonial.name }}
+        </figcaption>
+      </figure>
+      <div style="display:flex;gap:6px;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+          <button aria-label="{{ d.label }}" onClick="{{ d.go }}" style="width:32px;height:4px;border:0;padding:0;cursor:pointer;background:{{ d.bg }};"></button>
+        </sc-for>
+      </div>
+    </div>
+    <div class="grayscale" style="position:relative;min-height:420px;border-left:2px solid var(--color-divider);">
+      <image-slot id="alumnos-photo" shape="rect" placeholder="Foto de alumnos en vivo" style="position:absolute;inset:0;"></image-slot>
+    </div>
+  </div>
+</section>
+
+<section id="sobre-mi" data-screen-label="Sobre mí" style="border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));">
+    <div class="grayscale" style="position:relative;min-height:520px;border-right:2px solid var(--color-divider);">
+      <image-slot id="retrato" src="assets/retrato.jpeg" shape="rect" placeholder="Retrato de Evangelina" style="position:absolute;inset:0;"></image-slot>
+    </div>
+    <div style="padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px);grid-column:span 1;">
+      <h6 style="color:var(--color-accent-700);margin-bottom:16px;">04 — Evangelina Pérez</h6>
+      <h2 style="color:var(--color-accent-2);font-size:clamp(36px,5vw,64px);margin:0 0 32px;">Sobre mí</h2>
+      <div style="display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.6;max-width:62ch;text-wrap:pretty;">
+        <p style="margin:0;font-size:clamp(19px,1.8vw,22px);line-height:1.45;font-weight:600;">Soy Evangelina Pérez, cantante y docente de canto. Hace varios años acompaño a personas en su camino vocal, integrando mi formación académica en el conservatorio con una búsqueda personal y sensible de la voz.</p>
+        <p style="margin:0;">Canto desde que tengo memoria, y la música siempre fue para mí un espacio de encuentro, expresión y transformación. A lo largo de mi recorrido me formé en distintos géneros —como soul, R&amp;B, cumbia colombiana, rock y pop— lo que me permite adaptar cada clase al universo musical, los intereses y las necesidades de cada alumno o alumna.</p>
+        <p style="margin:0;">Creo en la técnica vocal como una herramienta al servicio de la emoción, y en el cuerpo como un instrumento vivo que aprende, se organiza y se afina.</p>
+        <p style="margin:0;">Por eso, en mis clases trabajamos técnica, respiración, conciencia corporal e interpretación, siempre desde un enfoque personalizado.</p>
+        <p style="margin:0;">Mis clases proponen un espacio cálido y cuidado, donde la confianza, la escucha y el disfrute son pilares fundamentales.</p>
+        <p style="margin:0;">Mi intención es que puedas conectar con tu voz, reconocer tu potencial y animarte a desarrollarlo sin miedo.</p>
+        <p style="margin:0;padding-top:14px;border-top:2px solid var(--color-divider);font-weight:600;">No importa si cantás por hobby o si buscás profundizar tu formación: lo importante es el deseo de expresarte y de descubrir tu propia manera de sonar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="musica" data-screen-label="Mi música y redes" style="border-bottom:2px solid var(--color-divider);">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(16px,4vw,40px) 32px;">
+    <h6 style="color:var(--color-accent-700);margin-bottom:16px;">05 — Escuchame</h6>
+    <h2 style="color:var(--color-accent-2);font-size:clamp(36px,5vw,64px);margin:0;">Mi música y redes</h2>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));border-top:2px solid var(--color-divider);">
+    <a href="{{ spotifyUrl }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vw,32px) clamp(16px,4vw,40px);text-decoration:none;color:var(--color-text);" style-hover="background:var(--color-surface);">
+      <div style="aspect-ratio:1/1;width:100%;background:#fff;display:flex;align-items:center;justify-content:center;">
+        <img class="grayscale" src="assets/deseo-spotify.jpeg" alt="Deseo — código de Spotify" style="height:100%;width:auto;max-width:100%;object-fit:contain;">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+        <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500);">Single · Spotify</div><div style="font-size:24px;font-weight:800;">Deseo</div></div>
+        <span style="color:var(--color-accent);font-weight:800;">Escuchar →</span>
+      </div>
+    </a>
+    <a href="{{ waGeneral }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,3vw,32px) clamp(16px,4vw,40px);border-left:2px solid var(--color-divider);text-decoration:none;color:var(--color-text);min-height:220px;" style-hover="background:var(--color-surface);">
+      <div style="aspect-ratio:1/1;width:100%;background:#fff;display:flex;align-items:center;justify-content:center;">
+        <img src="assets/qr-whatsapp.jpeg" alt="Código QR de WhatsApp" style="width:82%;height:auto;">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+        <div><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500);">WhatsApp</div><div style="font-size:24px;font-weight:800;">Escribime</div></div>
+        <span style="color:var(--color-accent);font-weight:800;">→</span>
+      </div>
+    </a>
+    <a href="{{ igUrl }}" target="_blank" rel="noopener" style="display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,3vw,32px) clamp(16px,4vw,40px);border-left:2px solid var(--color-divider);text-decoration:none;color:var(--color-text);min-height:220px;" style-hover="background:var(--color-surface);">
+      <div style="aspect-ratio:1/1;width:100%;background:#fff;display:flex;align-items:center;justify-content:center;">
+        <img class="grayscale" src="assets/qr-instagram.png" alt="Código QR de Instagram" style="width:82%;height:auto;">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;">
+        <div style="min-width:0;"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-neutral-500);">Instagram</div><div style="font-size:clamp(18px,2vw,24px);font-weight:800;overflow-wrap:anywhere;">{{ igHandle }}</div></div>
+        <span style="color:var(--color-accent);font-weight:800;">→</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer data-screen-label="Cierre" style="background:var(--color-accent);color:#201e1d;">
+  <div style="max-width:1280px;margin:0 auto;padding:clamp(48px,8vw,104px) clamp(16px,4vw,40px) 32px;display:flex;flex-direction:column;gap:40px;">
+    <h2 style="margin:0;font-size:clamp(44px,8vw,120px);line-height:.95;letter-spacing:-0.04em;max-width:12ch;color:#201e1d;">Tu voz necesita sonar mejor.</h2>
+    <a class="btn" href="{{ waGeneral }}" target="_blank" rel="noopener" style="background:#2a0f0c;color:#f4dc5a;justify-content:space-between;width:100%;max-width:360px;padding:16px;font-size:15px;" style-hover="background:#000;">Reservar una clase<span>→</span></a>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:2px solid #201e1d;padding-top:16px;font-size:13px;">
+      <span style="font-weight:800;">EVA — Estudio de canto</span>
+      <span>{{ igHandle }}</span>
+    </div>
+  </div>
+</footer>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;5491100000000&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;instagramUser&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;evaestudiodecanto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;spotifyUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;reelUrls&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Videos&quot;},&quot;loopVideoUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Videos&quot;},&quot;autoRotate&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Testimonios&quot;}}">
+class Component extends DCLogic {
+  state = { y: 0, loaded: false, reel: 0, t: 0, tVisible: true };
+  testimonials = [
+    { name: 'Nombre del alumno/a', text: '[Testimonio 1 — reemplazar con un comentario real de un alumno o alumna.]' },
+    { name: 'Nombre del alumno/a', text: '[Testimonio 2 — reemplazar con un comentario real.]' },
+    { name: 'Nombre del alumno/a', text: '[Testimonio 3 — reemplazar con un comentario real.]' },
+  ];
+  componentDidMount() {
+    this.onScroll = () => this.setState({ y: window.scrollY });
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onScroll();
+    requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ loaded: true })));
+    this.timer = setInterval(() => { if (this.props.autoRotate ?? true) this.goT(this.state.t + 1); }, 7000);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    clearInterval(this.timer); clearTimeout(this.fade);
+  }
+  goT(i) {
+    const n = this.testimonials.length;
+    this.setState({ tVisible: false });
+    clearTimeout(this.fade);
+    this.fade = setTimeout(() => this.setState({ t: ((i % n) + n) % n, tVisible: true }), 300);
+  }
+  renderVals() {
+    const { y, loaded, reel, t } = this.state;
+    const num = String(this.props.whatsappNumber ?? '5491100000000').replace(/\D/g, '');
+    const wa = (msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    const ig = String(this.props.instagramUser ?? 'evaestudiodecanto').replace(/^@/, '');
+    const urls = String(this.props.reelUrls ?? '').split(',').map(s => s.trim()).filter(Boolean);
+    const reels = urls.length ? urls.map((src, i) => ({ src, hasSrc: true, empty: false, label: '' }))
+      : [1, 2, 3, 4].map(i => ({ src: '', hasSrc: false, empty: true, label: `reel de instagram ${i} (desde el drive)` }));
+    const ri = ((reel % reels.length) + reels.length) % reels.length;
+    const vh = typeof window !== 'undefined' ? window.innerHeight : 800;
+    const p = Math.min(y / (vh * 0.7), 1);
+    const showBrand = y > vh * 0.45;
+    const loop = this.props.loopVideoUrl ?? '';
+    return {
+      brandOp: showBrand ? 1 : 0,
+      brandTf: showBrand ? 'translateY(0)' : 'translateY(-8px)',
+      heroTf: `scale(${1 - p * 0.25})`,
+      heroOp: 1 - p * 0.6,
+      letterTf: loaded ? 'translateY(0)' : 'translateY(24px)',
+      logoClip: loaded ? 'inset(0 0 0 0)' : 'inset(100% 0 0 0)',
+      letterOp: loaded ? 1 : 0,
+      ruleTf: loaded ? 'scaleX(1)' : 'scaleX(0)',
+      reel: reels[ri],
+      reelCounter: `${String(ri + 1).padStart(2, '0')} / ${String(reels.length).padStart(2, '0')}`,
+      prevReel: () => this.setState({ reel: ri - 1 }),
+      nextReel: () => this.setState({ reel: ri + 1 }),
+      hasLoop: !!loop, noLoop: !loop, loopVideoUrl: loop,
+      waPres: wa('Hola Eva, quiero información sobre las clases presenciales.'),
+      waVirt: wa('Hola Eva, quiero información sobre las clases virtuales.'),
+      waGeneral: wa('Hola Eva, quiero reservar una clase de canto.'),
+      igUrl: `https://instagram.com/${ig}`,
+      igHandle: `@${ig}`,
+      spotifyUrl: this.props.spotifyUrl || 'https://open.spotify.com',
+      testimonial: this.testimonials[t],
+      tOp: this.state.tVisible ? 1 : 0,
+      dots: this.testimonials.map((_, i) => ({ label: `Testimonio ${i + 1}`, go: () => this.goT(i), bg: i === t ? 'var(--color-accent)' : 'var(--color-neutral-300)' })),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

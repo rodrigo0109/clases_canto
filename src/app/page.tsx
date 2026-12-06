@@ -2,10 +2,10 @@ import AboutSectionOne from "@/components/About/AboutSectionOne";
 import AboutSectionTwo from "@/components/About/AboutSectionTwo";
 import ScrollUp from "@/components/Common/ScrollUp";
 import Contact from "@/components/Contact";
+import ClosingCta from "@/components/ClosingCta";
 import HeroWrapper from "@/components/Hero/HeroWrapper";
 import Students from "@/components/Students";
-import ReviewWrapper from "@/components/Review/ReviewWrapper";
-import NewsWrapper from "@/components/News/NewsWrapper";
+import VideosWrapper from "@/components/Videos/VideosWrapper";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -20,12 +20,12 @@ export default function Home() {
     <>
       <ScrollUp />
       <HeroWrapper />
+      <VideosWrapper />
       <AboutSectionOne />
-      <AboutSectionTwo />
       <Students />
-      <NewsWrapper />
-      <ReviewWrapper />
+      <AboutSectionTwo />
       <Contact />
+      <ClosingCta />
     </>
   );
 }

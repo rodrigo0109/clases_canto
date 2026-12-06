@@ -27,7 +27,7 @@ const FeaturedNews = ({ news, onOpenModal }: FeaturedNewsProps) => {
 
   return (
     <div
-      className="relative mb-12 h-[500px] w-full cursor-pointer overflow-hidden rounded-lg lg:h-[600px]"
+      className="relative mb-12 h-[380px] w-full cursor-pointer overflow-hidden rounded-lg sm:h-[500px] lg:h-[600px]"
       onClick={onOpenModal}
     >
       {/* Background - Video or Image */}
@@ -57,36 +57,27 @@ const FeaturedNews = ({ news, onOpenModal }: FeaturedNewsProps) => {
       <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
       {/* Content */}
-      <div className="relative z-20 flex h-full flex-col justify-end p-8 lg:p-12">
+      <div className="relative z-20 flex h-full flex-col justify-end p-5 sm:p-8 lg:p-12">
         {news.category && (
-          <span
-            className="mb-3 inline-block w-fit rounded px-4 py-1.5 text-xs font-semibold uppercase"
-            style={{
-              backgroundColor: "rgba(236, 72, 153, 0.2)",
-              color: "#EC4899",
-            }}
-          >
+          <span className="mb-2 inline-block w-fit bg-eva-accent/20 px-3 py-1 text-[10px] font-semibold uppercase text-eva-accent-700 sm:mb-3 sm:px-4 sm:py-1.5 sm:text-xs">
             {news.category}
           </span>
         )}
-        <h2 className="mb-4 font-sequel text-3xl font-bold text-white lg:text-5xl">
+        <h2 className="mb-2 font-sequel text-xl font-bold text-eva-text sm:mb-4 sm:text-3xl lg:text-5xl">
           {news.title}
         </h2>
-        <p
-          className="mb-4 max-w-3xl text-base lg:text-lg"
-          style={{ color: "#94A3B8" }}
-        >
+        <p className="mb-3 line-clamp-2 max-w-3xl text-sm text-eva-neutral-400 sm:mb-4 sm:line-clamp-none sm:text-base lg:text-lg">
           {news.excerpt}
         </p>
-        <div className="flex items-center gap-4 text-sm">
-          <span className="uppercase" style={{ color: "#64748B" }}>
+        <div className="flex items-center gap-3 text-xs sm:gap-4 sm:text-sm">
+          <span className="uppercase text-eva-neutral-500">
             {new Date(news.publishDate).toLocaleDateString("es-AR", {
               year: "numeric",
               month: "long",
               day: "numeric",
             })}
           </span>
-          <span className="font-semibold" style={{ color: "#EC4899" }}>
+          <span className="font-semibold text-eva-accent">
             → LEER MÁS
           </span>
         </div>

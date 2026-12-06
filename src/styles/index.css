@@ -4,6 +4,21 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor-scroll targets by the fixed header's height (60px) so
+   section headings don't end up hidden underneath it. */
+#inicio,
+#news,
+#clases,
+#alumnos,
+#sobre-mi,
+#musica {
+  scroll-margin-top: 60px;
+}
+
 @layer base {
   @font-face {
     font-family: "Sequel";
@@ -69,8 +84,8 @@
 /* Swiper Navigation Styles */
 .news-carousel .swiper-button-next,
 .news-carousel .swiper-button-prev {
-  color: #bf1dd8;
-  background: white;
+  color: #201e1d;
+  background: #ff5a14;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -84,7 +99,7 @@
 }
 
 .news-carousel .swiper-pagination-bullet {
-  background: #bf1dd8;
+  background: #ff5a14;
   opacity: 0.5;
 }
 
@@ -103,6 +118,61 @@
   width: 100%;
 }
 
+/* Videos carousel (homepage "Mirá mis videos" section) */
+.videos-carousel .swiper-button-next,
+.videos-carousel .swiper-button-prev {
+  color: #201e1d;
+  background: #ff5a14;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.videos-carousel .swiper-button-next:after,
+.videos-carousel .swiper-button-prev:after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.videos-carousel .swiper-pagination-bullet {
+  background: #ff5a14;
+  opacity: 0.5;
+}
+
+.videos-carousel .swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
+.videos-carousel .swiper-slide {
+  height: auto;
+}
+
 .news-carousel .swiper-wrapper {
   align-items: stretch;
+}
+
+/* Gallery carousel inside the News "leer más" modal */
+.news-gallery-swiper .swiper-button-next,
+.news-gallery-swiper .swiper-button-prev {
+  color: #201e1d;
+  background: #ff5a14;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.news-gallery-swiper .swiper-button-next:after,
+.news-gallery-swiper .swiper-button-prev:after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.news-gallery-swiper .swiper-pagination-bullet {
+  background: #ff5a14;
+  opacity: 0.5;
+}
+
+.news-gallery-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
 }
