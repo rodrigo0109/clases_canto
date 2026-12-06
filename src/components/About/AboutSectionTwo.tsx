@@ -1,31 +1,25 @@
 import { client } from "@/sanity/lib/client";
-import {
-  PROFILE_SECTION_QUERY,
-  SECTION_BACKGROUNDS_QUERY,
-} from "@/sanity/lib/queries";
-import { ProfileSection, SectionBackgrounds } from "@/sanity/lib/types";
+import { PROFILE_SECTION_QUERY } from "@/sanity/lib/queries";
+import { ProfileSection } from "@/sanity/lib/types";
 
 const AboutSectionTwo = async () => {
-  const [profileSection, backgrounds]: [
-    ProfileSection | null,
-    SectionBackgrounds | null,
-  ] = await Promise.all([
-    client.fetch(PROFILE_SECTION_QUERY, {}, { next: { revalidate: 60 } }),
-    client.fetch(SECTION_BACKGROUNDS_QUERY, {}, { next: { revalidate: 60 } }),
-  ]);
+  const profileSection: ProfileSection | null = await client.fetch(
+    PROFILE_SECTION_QUERY,
+    {},
+    { next: { revalidate: 60 } },
+  );
 
   // Fallback if no content in Sanity yet
   if (!profileSection) {
     return (
-      <section id="about" className="pt-16 md:pt-20 lg:pt-28">
+      <section
+        id="sobre-mi"
+        className="border-b-2 border-eva-text/[0.22] bg-eva-bg py-16"
+      >
         <div className="container">
-          <div className="w-full border"></div>
-          <div className="flex flex-col items-center pt-8">
-            <p className="text-body-color">
-              Configurá la sección &ldquo;Sobre mí&rdquo; en el Studio de
-              Sanity.
-            </p>
-          </div>
+          <p className="text-eva-neutral-400">
+            Configurá la sección &ldquo;Sobre mí&rdquo; en el Studio de Sanity.
+          </p>
         </div>
       </section>
     );
@@ -33,38 +27,41 @@ const AboutSectionTwo = async () => {
 
   return (
     <section
-      id="about"
-      className="relative overflow-hidden pb-10 pt-10 md:pb-10 md:pt-10 lg:pb-10 lg:pt-10"
+      id="sobre-mi"
+      className="border-b-2 border-eva-text/[0.22] bg-eva-bg"
     >
-      {backgrounds?.aboutSectionTwoBackground && (
-        <>
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-[minmax(0,420px)_1fr]">
+        <div className="relative order-2 min-h-[560px] border-b-2 border-eva-text/[0.22] lg:order-1 lg:min-h-[520px] lg:border-b-0 lg:border-r-2">
           <div
-            className="absolute -inset-4 -z-10 bg-cover bg-center md:-inset-2"
+            className="absolute inset-0 grayscale transition-[filter] duration-500 hover:grayscale-0"
             style={{
-              backgroundImage: `url(${backgrounds.aboutSectionTwoBackground})`,
+              backgroundImage: "url(/images/about/bg-about.jpeg)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
             }}
           />
-          <div
-            className="absolute inset-0 -z-10"
-            // style={{
-            //   backgroundColor: "rgba(0, 0, 0, 0.5)",
-            // }}
-          />
-        </>
-      )}
-      <div className="container">
-        <div className="flex flex-col items-center py-8 lg:flex-row">
-          <div className="flex w-full flex-col px-4 leading-relaxed text-white lg:w-1/2">
-            <h2 className="mx-auto mb-4 font-sequel text-2xl font-bold !leading-tight text-white sm:text-3xl md:text-[55px]">
-              {profileSection.heading}
-            </h2>
-            <div className="flex flex-col text-center font-sequel font-light tracking-wide">
-              {profileSection.paragraphs.map((paragraph, index) => (
-                <span key={index} className="mt-2">
-                  {paragraph}
-                </span>
-              ))}
-            </div>
+        </div>
+
+        <div className="order-1 mt-10 px-4 py-12 sm:px-8 sm:py-16 lg:order-2">
+          <h6 className="mb-4 font-sequel text-sm font-semibold uppercase tracking-wide text-eva-accent-700">
+            04 — Evangelina Pérez
+          </h6>
+          <h2 className="m-0 mb-8 font-sequel text-5xl font-black text-eva-accent-2 sm:text-6xl">
+            {profileSection.heading}
+          </h2>
+          <div className="flex max-w-[62ch] flex-col gap-4 text-base leading-relaxed text-eva-text">
+            {profileSection.paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={
+                  index === 0
+                    ? "m-0 text-lg font-semibold leading-snug sm:text-xl"
+                    : "m-0"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </div>

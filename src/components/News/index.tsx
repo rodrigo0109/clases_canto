@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { NewsItem, SectionBackgrounds } from "@/sanity/lib/types";
+import { NewsItem } from "@/sanity/lib/types";
 import NewsCard from "./NewsCard";
 import NewsModal from "./NewsModal";
 import FeaturedNews from "./FeaturedNews";
@@ -12,10 +12,9 @@ import "swiper/swiper-bundle.min.css";
 
 interface NewsSectionProps {
   newsItems: NewsItem[];
-  backgrounds: SectionBackgrounds | null;
 }
 
-const NewsSection = ({ newsItems, backgrounds }: NewsSectionProps) => {
+const NewsSection = ({ newsItems }: NewsSectionProps) => {
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null);
   const [isClient, setIsClient] = useState(false);
 
@@ -35,31 +34,17 @@ const NewsSection = ({ newsItems, backgrounds }: NewsSectionProps) => {
     <>
       <section
         id="news"
-        className="relative overflow-hidden py-16 md:py-20 lg:py-28"
+        className="relative overflow-hidden border-b-2 border-eva-text/[0.22] bg-eva-bg py-16 md:py-20 lg:py-28"
       >
-        {backgrounds?.newsBackground && (
-          <>
-            <div
-              className="absolute -inset-4 -z-10 bg-cover bg-center md:-inset-2"
-              style={{
-                backgroundImage: `url(${backgrounds.newsBackground})`,
-                filter: "blur(3px)",
-              }}
-            />
-            <div
-              className="absolute inset-0 -z-10"
-              style={{
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
-              }}
-            />
-          </>
-        )}
         <div className="container">
-          <div className=" pb-8 ">
-            <h2 className="mb-4 text-center font-sequel text-2xl font-bold !leading-tight text-white sm:text-3xl md:text-[55px]">
+          <div className="pb-8">
+            <h6 className="mb-4 text-center font-sequel text-sm font-semibold uppercase tracking-wide text-eva-accent-700">
+              Novedades
+            </h6>
+            <h2 className="mb-4 text-center font-sequel text-2xl font-bold !leading-tight text-eva-accent-2 sm:text-3xl md:text-[55px]">
               Noticias y Novedades
             </h2>
-            <p className="text-center font-sequel text-base tracking-wide text-white">
+            <p className="text-center text-base tracking-wide text-eva-neutral-400">
               Enterate de las últimas novedades y eventos
             </p>
           </div>

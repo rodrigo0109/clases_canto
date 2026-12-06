@@ -101,7 +101,10 @@ export const CONTACT_INFO_QUERY = groq`*[_type == "contactInfo"][0] {
   spotifyUrl,
   email,
   address,
-  mapEmbedUrl
+  mapEmbedUrl,
+  "spotifyArtwork": spotifyArtwork.asset->url,
+  "whatsappQr": whatsappQr.asset->url,
+  "instagramQr": instagramQr.asset->url
 }`
 
 export const SEO_CONFIG_QUERY = groq`*[_type == "seoConfig"][0] {
@@ -121,4 +124,20 @@ export const SECTION_BACKGROUNDS_QUERY = groq`*[_type == "sectionBackgrounds"][0
   "studentsBackground": studentsBackground.asset->url,
   "newsBackground": newsBackground.asset->url,
   "reviewBackground": reviewBackground.asset->url
+}`
+
+export const TERMS_SECTION_QUERY = groq`*[_type == "termsSection"][0] {
+  _id,
+  heading,
+  terms[] {
+    title,
+    paragraphs,
+    fullWidth
+  }
+}`
+
+export const VIDEOS_SECTION_QUERY = groq`*[_type == "videosSection"][0] {
+  _id,
+  eyebrow,
+  heading
 }`

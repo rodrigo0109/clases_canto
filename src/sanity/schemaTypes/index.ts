@@ -11,6 +11,8 @@ import { testimonialType } from './testimonial'
 import { newsItemType } from './newsItem'
 import { videoType } from './video'
 import { sectionBackgroundsType } from './sectionBackgrounds'
+import { termsSectionType } from './termsSection'
+import { videosSectionType } from './videosSection'
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -27,5 +29,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     contactInfoType,
     seoConfigType,
     sectionBackgroundsType,
+    termsSectionType,
+    videosSectionType,
   ],
 }

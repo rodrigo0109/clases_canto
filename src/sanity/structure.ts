@@ -54,6 +54,20 @@ export const structure: StructureResolver = (S) =>
                     .schemaType('sectionBackgrounds')
                     .documentId('sectionBackgrounds')
                 ),
+              S.listItem()
+                .title('📋 Términos y Condiciones')
+                .child(
+                  S.document()
+                    .schemaType('termsSection')
+                    .documentId('termsSection')
+                ),
+              S.listItem()
+                .title('🎥 Encabezado de Videos')
+                .child(
+                  S.document()
+                    .schemaType('videosSection')
+                    .documentId('videosSection')
+                ),
             ])
         ),
 

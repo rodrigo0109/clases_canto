@@ -35,7 +35,6 @@ module.exports = {
     },
     extend: {
       backgroundImage: {
-        hero: "url('/images/hero/header.jpeg')",
         card0: "url('/images/card/1.jpeg')",
         card1: "url('/images/card/2.jpeg')",
         card2: "url('/images/card/3.jpeg')",
@@ -46,8 +45,6 @@ module.exports = {
         about: "url('/images/about/bg-about.jpg')",
         about2: "url('/images/about/bg-about2.jpeg')",
         about3: "url('/images/about/bg-about3.jpeg')",
-        spotify: "url('/images/contact/spotify.jpeg')",
-        ig: "url('/images/contact/ig.jpeg')",
       },
       fontFamily: {
         sequel: ["Sequel", "sans-serif"],
@@ -61,6 +58,25 @@ module.exports = {
         primary: "#7c18b3",
         yellow: "#FBB040",
         "bg-color-dark": "#171C28",
+        // EVA — Estudio de canto redesign palette (see redesign plan for
+        // which tokens are given directly by the design and which are
+        // reconstructed/inferred in the absence of the design's own
+        // stylesheet).
+        eva: {
+          bg: "#1c0b09",
+          surface: "#2a0f0c",
+          text: "#f7f3ef",
+          accent: "#ff5a14",
+          "accent-400": "#ff8c16",
+          "accent-2": "#f7f3ef",
+          "accent-700": "#f4dc5a",
+          "neutral-200": "#e8ddd6",
+          "neutral-300": "#cbb9b0",
+          "neutral-400": "#a68f85",
+          "neutral-500": "#8a736a",
+          "neutral-800": "#3a1a16",
+          "neutral-900": "#2a0f0c",
+        },
         "body-color": {
           DEFAULT: "#788293",
           dark: "#959CB1",

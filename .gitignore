@@ -30,3 +30,6 @@ yarn-error.log*
 
 # vercel
 .vercel
+
+# design reference files (not part of the app)
+*.dc.html
